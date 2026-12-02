@@ -42,8 +42,14 @@ function DashboardScope() {
   );
 }
 
-/** The dashboard's protected pages, shared by both route trees below so they're defined once. */
-function DashboardProtectedRoutes() {
+/**
+ * The dashboard's protected pages, shared by both route trees below so
+ * they're defined once. Called as a plain function (not rendered as JSX)
+ * and spread inline — <Routes> walks its JSX children directly and only
+ * accepts literal <Route>/<Fragment> elements there, not a wrapping
+ * component, even one that only ever returns Routes.
+ */
+function dashboardProtectedRoutes() {
   return (
     <>
       <Route index element={<DashboardHome />} />
@@ -114,7 +120,7 @@ function DashboardSubdomainApp() {
             </RequireAuth>
           }
         >
-          <DashboardProtectedRoutes />
+          {dashboardProtectedRoutes()}
         </Route>
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
@@ -162,7 +168,7 @@ export default function App() {
               </RequireAuth>
             }
           >
-            <DashboardProtectedRoutes />
+            {dashboardProtectedRoutes()}
           </Route>
         </Route>
       </Routes>
