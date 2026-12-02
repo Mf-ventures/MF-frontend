@@ -8,6 +8,7 @@ import { useDashboardData, useDashboardSession, getErrorMessage } from "@/dashbo
 import { getEquipmentById, formatDate, formatNaira } from "@/dashboard/data/selectors";
 import { FAULT_TYPE_LABEL } from "@/dashboard/data/labels";
 import { downloadRepairReportPdf } from "@/dashboard/lib/repairReportPdf";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { RepairRequest } from "@/dashboard/types";
 
 export default function RepairHistory() {
@@ -110,7 +111,7 @@ export default function RepairHistory() {
           columns={columns}
           rows={completed}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
           emptyMessage="No completed repairs yet."
         />
       )}

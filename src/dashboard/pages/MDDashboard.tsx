@@ -4,6 +4,7 @@ import { PageHeader, StatCard, DataTable, StatusBadge, PriorityBadge } from "@/d
 import type { Column } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { getAdminStats, getEquipmentById, formatNaira, formatDate } from "@/dashboard/data/selectors";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { Priority, RepairRequest } from "@/dashboard/types";
 
 const PRIORITY_RANK: Record<Priority, number> = { critical: 0, high: 1, medium: 2, low: 3 };
@@ -62,7 +63,7 @@ export default function MDDashboard() {
           columns={columns}
           rows={queue}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
           emptyMessage="Nothing is waiting on your final approval right now."
         />
       </div>

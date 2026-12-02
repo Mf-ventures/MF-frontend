@@ -5,6 +5,7 @@ import type { Column } from "@/dashboard/components";
 import { useDashboardData } from "@/dashboard/state/DashboardProvider";
 import { getAdminStats, getEquipmentById, formatNaira, formatDate } from "@/dashboard/data/selectors";
 import { EQUIPMENT_STATUS_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { EquipmentStatus, RepairRequest } from "@/dashboard/types";
 
 const EQUIPMENT_STATUSES: EquipmentStatus[] = [
@@ -105,7 +106,7 @@ export default function AdminDashboard() {
           <h2 className="text-sm font-semibold text-ink">Recent repair requests</h2>
           <button
             type="button"
-            onClick={() => navigate("/dashboard/repair-requests")}
+            onClick={() => navigate(dashboardPath("repair-requests"))}
             className="text-sm font-semibold text-brand-blue hover:underline"
           >
             View all
@@ -115,7 +116,7 @@ export default function AdminDashboard() {
           columns={columns}
           rows={recentRequests}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
         />
       </div>
     </div>

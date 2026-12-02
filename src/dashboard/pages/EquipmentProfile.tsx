@@ -16,6 +16,7 @@ import {
 } from "@/dashboard/state/DashboardProvider";
 import { formatDate, formatNaira } from "@/dashboard/data/selectors";
 import { EQUIPMENT_STATUS_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { Equipment, EquipmentStatus } from "@/dashboard/types";
 
 const STATUS_OPTIONS: EquipmentStatus[] = [
@@ -153,7 +154,7 @@ export default function EquipmentProfile() {
   return (
     <div className="space-y-8">
       <Link
-        to="/dashboard/equipment"
+        to={dashboardPath("equipment")}
         className="inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline"
       >
         ← Back to Equipment Register
@@ -211,7 +212,7 @@ export default function EquipmentProfile() {
             {repairRequests.map((rr) => (
               <Link
                 key={rr.id}
-                to={`/dashboard/repair-requests/${rr.id}`}
+                to={dashboardPath(`repair-requests/${rr.id}`)}
                 className="flex flex-col gap-2 rounded-lg border border-black/5 bg-white p-4 shadow-sm transition-colors hover:bg-surface/60 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>

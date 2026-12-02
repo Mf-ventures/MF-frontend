@@ -6,6 +6,7 @@ import type { Column } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession, getErrorMessage } from "@/dashboard/state/DashboardProvider";
 import { getEquipmentById, getRequestsReportedBy, formatDate } from "@/dashboard/data/selectors";
 import { FAULT_TYPE_LABEL, PRIORITY_LABEL, REPAIR_STATUS_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { Priority, RepairRequest, RepairStatus } from "@/dashboard/types";
 
 const STATUS_OPTIONS: Array<RepairStatus | "All"> = [
@@ -73,7 +74,7 @@ export default function RepairRequestsList() {
         }
         actions={
           (user.role === "mechanic" || user.role === "admin") && (
-            <Button size="md" onClick={() => navigate("/dashboard/report-fault")}>
+            <Button size="md" onClick={() => navigate(dashboardPath("report-fault"))}>
               + Report Fault
             </Button>
           )
@@ -121,7 +122,7 @@ export default function RepairRequestsList() {
           columns={columns}
           rows={filtered}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
           emptyMessage="No repair requests match these filters."
         />
       )}

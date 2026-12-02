@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { PageHeader } from "@/dashboard/components";
 import { Button } from "@/components/ui";
 import { useDashboardSession } from "@/dashboard/state/DashboardProvider";
+import { dashboardPath } from "@/dashboard/state/paths";
 import { ROLE_LABEL } from "@/dashboard/data/labels";
 
 export default function Settings() {
@@ -11,7 +12,7 @@ export default function Settings() {
 
   function handleSignOut() {
     logout();
-    navigate("/dashboard/login");
+    navigate(dashboardPath("login"));
   }
 
   return (
@@ -32,7 +33,7 @@ export default function Settings() {
         <section className="rounded-lg border border-black/5 bg-white p-5 shadow-sm">
           <h2 className="text-sm font-semibold text-ink">System</h2>
           <p className="mt-2 text-sm text-muted">Create and manage staff accounts and role-based access.</p>
-          <Button variant="secondary" className="mt-4 border border-ink/10" onClick={() => navigate("/dashboard/users")}>
+          <Button variant="secondary" className="mt-4 border border-ink/10" onClick={() => navigate(dashboardPath("users"))}>
             Manage Users
           </Button>
         </section>

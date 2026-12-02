@@ -5,6 +5,7 @@ import { PageHeader, StatCard, DataTable, StatusBadge, PriorityBadge } from "@/d
 import type { Column } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { getEquipmentById, getRequestsReportedBy, isOpenRequest, formatDate } from "@/dashboard/data/selectors";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { RepairRequest } from "@/dashboard/types";
 
 export default function MechanicDashboard() {
@@ -48,7 +49,7 @@ export default function MechanicDashboard() {
         title={`Welcome, ${user.fullName.split(" ")[0]}`}
         description={`${user.site ?? "Report"} · Report faults and track your repairs here.`}
         actions={
-          <Button size="lg" onClick={() => navigate("/dashboard/report-fault")}>
+          <Button size="lg" onClick={() => navigate(dashboardPath("report-fault"))}>
             + Report Equipment Fault
           </Button>
         }
@@ -67,7 +68,7 @@ export default function MechanicDashboard() {
           columns={columns}
           rows={recent}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
           emptyMessage="You haven't reported any faults yet — tap Report Equipment Fault to get started."
         />
       </div>

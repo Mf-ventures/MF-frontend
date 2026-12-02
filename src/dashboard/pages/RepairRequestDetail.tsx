@@ -31,6 +31,7 @@ import {
   APPROVAL_DECISION_STYLE,
 } from "@/dashboard/data/labels";
 import { downloadRepairReportPdf } from "@/dashboard/lib/repairReportPdf";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type {
   ApprovalDecision,
   ApprovalRecord,
@@ -305,7 +306,7 @@ export default function RepairRequestDetail() {
   return (
     <div className="space-y-8">
       <Link
-        to="/dashboard/repair-requests"
+        to={dashboardPath("repair-requests")}
         className="inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline"
       >
         ← Back to Repair Requests
@@ -703,7 +704,7 @@ export default function RepairRequestDetail() {
                   {equipmentItem.currentLocation ?? "No location on file"}
                 </p>
                 <Link
-                  to={`/dashboard/equipment/${equipmentItem.id}`}
+                  to={dashboardPath(`equipment/${equipmentItem.id}`)}
                   className="mt-3 inline-block text-sm font-semibold text-brand-blue hover:underline"
                 >
                   View equipment profile →

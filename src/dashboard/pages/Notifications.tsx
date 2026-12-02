@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { PageHeader, EmptyState } from "@/dashboard/components";
 import { useDashboardData } from "@/dashboard/state/DashboardProvider";
 import { formatDateTime } from "@/dashboard/data/selectors";
+import { dashboardPath } from "@/dashboard/state/paths";
 import { cn } from "@/lib/cn";
 
 export default function Notifications() {
@@ -28,7 +29,7 @@ export default function Notifications() {
             >
               <button
                 type="button"
-                onClick={() => navigate(`/dashboard/equipment/${alert.equipmentId}`)}
+                onClick={() => navigate(dashboardPath(`equipment/${alert.equipmentId}`))}
                 className="flex-1 text-left"
               >
                 <p className="text-sm text-ink">
@@ -63,7 +64,7 @@ export default function Notifications() {
               type="button"
               onClick={() => {
                 markNotificationRead(n.id);
-                if (n.repairRequestId) navigate(`/dashboard/repair-requests/${n.repairRequestId}`);
+                if (n.repairRequestId) navigate(dashboardPath(`repair-requests/${n.repairRequestId}`));
               }}
               className={cn(
                 "flex w-full flex-col gap-1 rounded-lg border border-black/5 bg-white p-4 text-left shadow-sm transition-colors hover:bg-surface/60",

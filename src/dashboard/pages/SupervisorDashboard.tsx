@@ -5,6 +5,7 @@ import type { Column } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { getEquipmentById, formatDate } from "@/dashboard/data/selectors";
 import { FAULT_TYPE_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { RepairRequest } from "@/dashboard/types";
 
 export default function SupervisorDashboard() {
@@ -52,7 +53,7 @@ export default function SupervisorDashboard() {
           {approvalQueue.length > 0 && (
             <button
               type="button"
-              onClick={() => navigate("/dashboard/approvals")}
+              onClick={() => navigate(dashboardPath("approvals"))}
               className="text-sm font-semibold text-brand-blue hover:underline"
             >
               View full queue
@@ -63,7 +64,7 @@ export default function SupervisorDashboard() {
           columns={columns}
           rows={approvalQueue}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
           emptyMessage="Nothing is waiting on your approval right now."
         />
       </div>

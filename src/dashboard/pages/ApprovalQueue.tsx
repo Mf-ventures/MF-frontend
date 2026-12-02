@@ -5,6 +5,7 @@ import type { Column } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { getEquipmentById, formatDate } from "@/dashboard/data/selectors";
 import { FAULT_TYPE_LABEL, PRIORITY_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { Priority, RepairRequest } from "@/dashboard/types";
 
 const PRIORITY_OPTIONS: Array<Priority | "All"> = ["All", "critical", "high", "medium", "low"];
@@ -84,7 +85,7 @@ export default function ApprovalQueue() {
           columns={columns}
           rows={filtered}
           getRowKey={(rr) => rr.id}
-          onRowClick={(rr) => navigate(`/dashboard/repair-requests/${rr.id}`)}
+          onRowClick={(rr) => navigate(dashboardPath(`repair-requests/${rr.id}`))}
           emptyMessage="Nothing in your queue right now."
         />
       )}

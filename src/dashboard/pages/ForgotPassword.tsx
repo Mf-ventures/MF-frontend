@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui";
 import { forgotPassword } from "@/dashboard/api/auth";
 import { getErrorMessage } from "@/dashboard/state/DashboardProvider";
+import { dashboardPath } from "@/dashboard/state/paths";
 import logo from "@/assets/images/logo-mfventures.png";
 
 export default function ForgotPassword() {
@@ -81,7 +82,7 @@ export default function ForgotPassword() {
 
         <p className="mt-6 text-center text-xs text-muted">
           <Link
-            to="/dashboard/login"
+            to={dashboardPath("login")}
             className="font-semibold text-brand-blue hover:underline"
           >
             Back to sign in

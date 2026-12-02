@@ -16,6 +16,7 @@ import {
 import { getErrorMessage } from "@/dashboard/state/DashboardProvider";
 import { formatDate, formatNaira } from "@/dashboard/data/selectors";
 import { EQUIPMENT_STATUS_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { Equipment, EquipmentStatus } from "@/dashboard/types";
 
 const STATUS_FILTERS: Array<EquipmentStatus | "All"> = [
@@ -327,7 +328,7 @@ export default function EquipmentList() {
           columns={columns}
           rows={filtered}
           getRowKey={(eq) => eq.id}
-          onRowClick={(eq) => navigate(`/dashboard/equipment/${eq.id}`)}
+          onRowClick={(eq) => navigate(dashboardPath(`equipment/${eq.id}`))}
           emptyMessage="No equipment matches your search."
         />
       )}

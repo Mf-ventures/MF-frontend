@@ -5,6 +5,7 @@ import { Button } from "@/components/ui";
 import { PageHeader } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { FAULT_TYPE_LABEL, PRIORITY_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 import type { FaultType, Priority } from "@/dashboard/types";
 
 const FAULT_TYPES: FaultType[] = ["corrective_maintenance", "preventive_maintenance", "emergency_repair"];
@@ -71,7 +72,7 @@ export default function ReportFault() {
       return;
     }
 
-    navigate(`/dashboard/repair-requests/${result.id}`, { state: { justSubmitted: true } });
+    navigate(dashboardPath(`repair-requests/${result.id}`), { state: { justSubmitted: true } });
   }
 
   return (
