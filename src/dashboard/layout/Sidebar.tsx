@@ -4,6 +4,7 @@ import { DASHBOARD_NAV } from "@/dashboard/nav";
 import type { Role } from "@/dashboard/types";
 import logo from "@/assets/images/logo-mfventures.png";
 import { useDashboardData } from "@/dashboard/state/DashboardProvider";
+import { resolveDashboardHref } from "@/dashboard/state/paths";
 
 interface SidebarProps {
   role: Role;
@@ -31,7 +32,7 @@ export function Sidebar({ role, className, onNavigate }: SidebarProps) {
           return (
             <NavLink
               key={item.href}
-              to={item.href}
+              to={resolveDashboardHref(item.href)}
               end={item.href === "/dashboard"}
               onClick={onNavigate}
               className={({ isActive }) =>

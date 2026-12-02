@@ -5,6 +5,7 @@ import type { User } from "@/dashboard/types";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { formatDateTime, getInitials } from "@/dashboard/data/selectors";
 import { ROLE_LABEL } from "@/dashboard/data/labels";
+import { dashboardPath } from "@/dashboard/state/paths";
 
 interface TopbarProps {
   user: User;
@@ -23,7 +24,7 @@ export function Topbar({ user, onMenuClick }: TopbarProps) {
 
   function handleSignOut() {
     logout();
-    navigate("/dashboard/login");
+    navigate(dashboardPath("login"));
   }
 
   return (
@@ -79,7 +80,7 @@ export function Topbar({ user, onMenuClick }: TopbarProps) {
               <div className="flex items-center justify-between px-2 py-1.5">
                 <p className="text-xs font-semibold tracking-wide text-muted uppercase">Notifications</p>
                 <Link
-                  to="/dashboard/notifications"
+                  to={dashboardPath("notifications")}
                   onClick={() => setNotifOpen(false)}
                   className="text-xs font-semibold text-brand-blue hover:underline"
                 >
@@ -93,7 +94,7 @@ export function Topbar({ user, onMenuClick }: TopbarProps) {
                       type="button"
                       onClick={() => {
                         setNotifOpen(false);
-                        navigate(`/dashboard/equipment/${alert.equipmentId}`);
+                        navigate(dashboardPath(`equipment/${alert.equipmentId}`));
                       }}
                       className="block w-full text-left"
                     >
@@ -121,7 +122,7 @@ export function Topbar({ user, onMenuClick }: TopbarProps) {
                       onClick={() => {
                         markNotificationRead(n.id);
                         setNotifOpen(false);
-                        if (n.repairRequestId) navigate(`/dashboard/repair-requests/${n.repairRequestId}`);
+                        if (n.repairRequestId) navigate(dashboardPath(`repair-requests/${n.repairRequestId}`));
                       }}
                       className={cn("block w-full rounded-md px-2 py-2 text-left text-sm", !n.isRead && "bg-brand-blue/5")}
                     >
@@ -153,7 +154,7 @@ export function Topbar({ user, onMenuClick }: TopbarProps) {
             <div className="absolute right-0 z-20 mt-2 w-48 rounded-lg border border-black/5 bg-white p-1.5 shadow-lg">
               <p className="px-3 py-2 text-sm font-semibold text-ink">{user.fullName}</p>
               <Link
-                to="/dashboard/settings"
+                to={dashboardPath("settings")}
                 onClick={() => setProfileOpen(false)}
                 className="block rounded-md px-3 py-2 text-sm text-ink hover:bg-surface"
               >

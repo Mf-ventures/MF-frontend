@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import Home from "@/pages/Home";
@@ -16,6 +16,7 @@ import ResetPassword from "@/dashboard/pages/ResetPassword";
 
 import { DashboardProvider } from "@/dashboard/state/DashboardProvider";
 import { RequireAuth, RequireRole } from "@/dashboard/state/guards";
+import { IS_DASHBOARD_HOST } from "@/dashboard/state/paths";
 import { DashboardLayout } from "@/dashboard/layout/DashboardLayout";
 import DashboardLogin from "@/dashboard/pages/Login";
 import DashboardHome from "@/dashboard/pages/DashboardHome";
@@ -41,7 +42,96 @@ function DashboardScope() {
   );
 }
 
+/** The dashboard's protected pages, shared by both route trees below so they're defined once. */
+function DashboardProtectedRoutes() {
+  return (
+    <>
+      <Route index element={<DashboardHome />} />
+      <Route path="equipment" element={<EquipmentList />} />
+      <Route path="equipment/:equipmentId" element={<EquipmentProfile />} />
+      <Route path="repair-requests" element={<RepairRequestsList />} />
+      <Route path="repair-requests/:requestId" element={<RepairRequestDetail />} />
+      <Route
+        path="report-fault"
+        element={
+          <RequireRole allow={["mechanic", "admin"]}>
+            <ReportFault />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="approvals"
+        element={
+          <RequireRole allow={["supervisor", "md"]}>
+            <ApprovalQueue />
+          </RequireRole>
+        }
+      />
+      <Route path="history" element={<RepairHistory />} />
+      <Route
+        path="costs"
+        element={
+          <RequireRole allow={["supervisor", "md", "admin"]}>
+            <CostsParts />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="reports"
+        element={
+          <RequireRole allow={["supervisor", "md", "admin"]}>
+            <Reports />
+          </RequireRole>
+        }
+      />
+      <Route path="notifications" element={<NotificationsPage />} />
+      <Route
+        path="users"
+        element={
+          <RequireRole allow={["admin"]}>
+            <UserManagement />
+          </RequireRole>
+        }
+      />
+      <Route path="settings" element={<Settings />} />
+    </>
+  );
+}
+
+/** Served on dashboard.mfventuresgroup.com — same dashboard, mounted at "/" instead of "/dashboard". */
+function DashboardSubdomainApp() {
+  return (
+    <DashboardProvider>
+      <Routes>
+        <Route path="/login" element={<DashboardLogin />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+        <Route
+          path="/"
+          element={
+            <RequireAuth>
+              <DashboardLayout />
+            </RequireAuth>
+          }
+        >
+          <DashboardProtectedRoutes />
+        </Route>
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    </DashboardProvider>
+  );
+}
+
 export default function App() {
+  if (IS_DASHBOARD_HOST) {
+    return (
+      <>
+        <ScrollToTop />
+        <DashboardSubdomainApp />
+      </>
+    );
+  }
+
   return (
     <>
       <ScrollToTop />
@@ -51,18 +141,9 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
           <Route path="services/:slug" element={<Services />} />
-          <Route
-            path="/services/engineering-support"
-            element={<EngineeringSupport />}
-          />
-          <Route
-            path="/services/security-support"
-            element={<SecuritySupport />}
-          />
-          <Route
-            path="/services/procurement-support"
-            element={<ProcurementSupport />}
-          />
+          <Route path="/services/engineering-support" element={<EngineeringSupport />} />
+          <Route path="/services/security-support" element={<SecuritySupport />} />
+          <Route path="/services/procurement-support" element={<ProcurementSupport />} />
           <Route path="contact" element={<Contact />} />
           <Route path="login" element={<Login />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
@@ -81,60 +162,7 @@ export default function App() {
               </RequireAuth>
             }
           >
-            <Route index element={<DashboardHome />} />
-            <Route path="equipment" element={<EquipmentList />} />
-            <Route
-              path="equipment/:equipmentId"
-              element={<EquipmentProfile />}
-            />
-            <Route path="repair-requests" element={<RepairRequestsList />} />
-            <Route
-              path="repair-requests/:requestId"
-              element={<RepairRequestDetail />}
-            />
-            <Route
-              path="report-fault"
-              element={
-                <RequireRole allow={["mechanic", "admin"]}>
-                  <ReportFault />
-                </RequireRole>
-              }
-            />
-            <Route
-              path="approvals"
-              element={
-                <RequireRole allow={["supervisor", "md"]}>
-                  <ApprovalQueue />
-                </RequireRole>
-              }
-            />
-            <Route path="history" element={<RepairHistory />} />
-            <Route
-              path="costs"
-              element={
-                <RequireRole allow={["supervisor", "md", "admin"]}>
-                  <CostsParts />
-                </RequireRole>
-              }
-            />
-            <Route
-              path="reports"
-              element={
-                <RequireRole allow={["supervisor", "md", "admin"]}>
-                  <Reports />
-                </RequireRole>
-              }
-            />
-            <Route path="notifications" element={<NotificationsPage />} />
-            <Route
-              path="users"
-              element={
-                <RequireRole allow={["admin"]}>
-                  <UserManagement />
-                </RequireRole>
-              }
-            />
-            <Route path="settings" element={<Settings />} />
+            <DashboardProtectedRoutes />
           </Route>
         </Route>
       </Routes>

@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui";
 import { useDashboardSession } from "@/dashboard/state/DashboardProvider";
+import { dashboardPath } from "@/dashboard/state/paths";
 import logo from "@/assets/images/logo-mfventures.png";
 
 export default function Login() {
@@ -23,7 +24,7 @@ export default function Login() {
       setError(result.error);
       return;
     }
-    navigate("/dashboard");
+    navigate(dashboardPath());
   }
 
   return (
@@ -83,7 +84,7 @@ export default function Login() {
                   to="/forgot-password"
                   className="text-xs font-semibold text-brand-blue hover:underline"
                 >
-                   Forgot password? 
+                   Forgot password?
                 </Link>
               </div>
             </div>
