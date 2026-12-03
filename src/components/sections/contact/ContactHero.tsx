@@ -1,4 +1,4 @@
-import photo from "@/assets/images/contact-worker.jpeg";
+import photo from "@/assets/images/contact.jpeg";
 
 export function ContactHero() {
   return (

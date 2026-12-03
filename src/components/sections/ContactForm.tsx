@@ -2,8 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { Button } from "@/components/ui";
 
-const API_BASE =
-  import.meta.env.VITE_API_BASE_URL;
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
 interface FormState {
   name: string;
@@ -112,35 +111,37 @@ export function ContactForm({
       className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8"
     >
       <div className="space-y-5">
-        <Field label="Name" htmlFor="name">
-          <input
-            id="name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            maxLength={120}
-            value={values.name}
-            onChange={(e) => update("name", e.target.value)}
-            placeholder="Enter your name"
-            className={inputClasses}
-          />
-        </Field>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <Field label="Name" htmlFor="name" required>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              maxLength={120}
+              value={values.name}
+              onChange={(e) => update("name", e.target.value)}
+              placeholder="Enter your name"
+              className={inputClasses}
+            />
+          </Field>
 
-        <Field label="E-mail" htmlFor="email">
-          <input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            maxLength={160}
-            value={values.email}
-            onChange={(e) => update("email", e.target.value)}
-            placeholder="Enter your email address"
-            className={inputClasses}
-          />
-        </Field>
+          <Field label="E-mail" htmlFor="email" required>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              maxLength={160}
+              value={values.email}
+              onChange={(e) => update("email", e.target.value)}
+              placeholder="Enter your email address"
+              className={inputClasses}
+            />
+          </Field>
+        </div>
 
         <Field label="Phone number" htmlFor="phone">
           <input
@@ -170,7 +171,7 @@ export function ContactForm({
           />
         </Field>
 
-        <Field label="Service" htmlFor="service">
+        <Field label="Service" htmlFor="service" required>
           <select
             id="service"
             name="service"
@@ -198,7 +199,7 @@ export function ContactForm({
           )}
         </Field>
 
-        <Field label="Inquiry" htmlFor="message">
+        <Field label="Inquiry" htmlFor="message" required>
           <textarea
             id="message"
             name="message"
@@ -256,10 +257,12 @@ const inputClasses =
 function Field({
   label,
   htmlFor,
+  required,
   children,
 }: {
   label: string;
   htmlFor: string;
+  required?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -269,6 +272,7 @@ function Field({
         className="mb-1.5 block text-sm font-semibold text-ink"
       >
         {label}
+        {required && <span className="ml-0.5 text-red-600">*</span>}
       </label>
       {children}
     </div>
