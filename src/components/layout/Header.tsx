@@ -49,10 +49,7 @@ export function Header() {
           <img
             src={logo}
             alt="MF Ventures Services Limited"
-            className={cn(
-              "h-9 w-auto object-contain transition-[filter] duration-300 sm:h-10",
-              isTransparent && "brightness-0 invert",
-            )}
+            className="h-9 w-auto object-contain sm:h-10"
           />
         </Link>
 
