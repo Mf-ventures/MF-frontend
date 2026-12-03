@@ -1,5 +1,5 @@
 import { Eyebrow, Section } from "@/components/ui";
-import founderPhoto from "@/assets/images/founder-photo.png";
+import founderPhoto from "@/assets/images/ceo.jpeg";
 
 export function MeetFounder() {
   return (

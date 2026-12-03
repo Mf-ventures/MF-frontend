@@ -27,11 +27,11 @@ export function AboutHero() {
         <p className="animate-fade-up mt-6 max-w-2xl text-sm leading-relaxed text-white/85 opacity-0 [animation-delay:450ms] md:text-base">
           At MF Ventures, we bring together engineering expertise, strategic
           procurement and project coordination to support the evolving demands
-          of the oil and gas industry — working closely with clients to identify
+          of the oil and gas industry, working closely with clients to identify
           their needs, coordinate the right resources, and deliver dependable
           support from sourcing critical equipment to on-site execution.{" "}
           <span className="font-semibold text-white">
-            Your requirements deserve more than a response — they deserve the
+            Your requirements deserve more than a response, they deserve the
             right solution.
           </span>
         </p>

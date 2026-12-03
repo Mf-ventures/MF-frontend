@@ -1,14 +1,12 @@
 import { Section } from "@/components/ui";
-import logoSeplat from "@/assets/images/logo-seplat.svg";
 import logoChevron from "@/assets/images/logo-chevron.svg";
-import logoTotalEnergies from "@/assets/images/logo-totalenergies.svg";
-import logoShell from "@/assets/images/logo-shell.svg";
+import logoOando from "@/assets/images/oando.png";
+import logoNNPC from "@/assets/images/NNPC.png";
 
 const LOGOS = [
-  { src: logoSeplat, alt: "Seplat Energy" },
   { src: logoChevron, alt: "Chevron" },
-  { src: logoTotalEnergies, alt: "TotalEnergies" },
-  { src: logoShell, alt: "Shell" },
+  { src: logoOando, alt: "Oando" },
+  { src: logoNNPC, alt: "NNPC" },
 ];
 
 export function TrustedByLogos() {

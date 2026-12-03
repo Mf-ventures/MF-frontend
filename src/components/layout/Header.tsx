@@ -190,13 +190,6 @@ export function Header() {
               className="mt-3 flex flex-col gap-2"
               onClickCapture={closeMenu}
             >
-              <Button
-                to="/dashboard/login"
-                variant="secondary"
-                className="w-full border border-ink/10"
-              >
-                Login
-              </Button>
               <Button to="/contact" variant="primary" className="w-full">
                 Request a Quote
               </Button>

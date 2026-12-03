@@ -70,7 +70,7 @@ function ServiceCardItem({ image, icon, title, description }: ServiceCard) {
         src={image}
         alt=""
         aria-hidden="true"
-        className="h-64 w-full object-cover brightness-75 transition-transform duration-300 group-hover:scale-105"
+        className="h-64 w-full object-cover brightness-20 transition-transform duration-300 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
       <div className="absolute inset-x-0 bottom-0 p-5">
