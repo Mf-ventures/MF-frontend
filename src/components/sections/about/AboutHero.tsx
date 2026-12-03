@@ -2,13 +2,13 @@ import heroImage from "@/assets/images/about-hero.jpeg";
 
 export function AboutHero() {
   return (
-    <section className="relative isolate min-h-[520px] overflow-hidden bg-navy-950 md:min-h-[600px]">
+    <section className="relative isolate overflow-hidden bg-navy-950">
       <img
         src={heroImage}
         alt="MF Ventures team on site"
-        className="animate-hero-kenburns absolute inset-0 h-full w-full object-cover opacity-50"
+        className="animate-hero-kenburns absolute inset-0 h-full w-full object-cover opacity-40"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-950/40 via-navy-950/70 to-navy-950" />
+      <div className="absolute inset-0 bg-gradient-to-b from-navy-950/50 via-navy-950/85 to-navy-950" />
 
       {/* Ambient glow accents — purely decorative, clipped by the section's overflow-hidden. */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -16,16 +16,31 @@ export function AboutHero() {
         <div className="animate-float-slow absolute -right-16 -bottom-20 h-72 w-72 rounded-full bg-brand-blue/20 blur-3xl [animation-delay:2.5s]" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[520px] w-full max-w-(--container-page) flex-col items-center justify-center px-6 text-center md:min-h-[600px] lg:px-8">
-        <h1 className="animate-fade-up max-w-2xl text-3xl font-extrabold leading-tight text-white opacity-0 [animation-delay:150ms] md:text-4xl">
-          Where requirements become results
-        </h1>
-        <p className="animate-fade-up mt-5 max-w-xl text-sm leading-relaxed text-white/70 opacity-0 [animation-delay:350ms] md:text-base">
-          MF Ventures provides engineering support, procurement, and project
-          coordination for the oil and gas industry. We take the time to
-          understand each requirement, bringing the right support together to
-          help keep operations and projects moving.
+      <div className="relative mx-auto w-full max-w-(--container-page) px-6 pt-32 pb-20 md:pt-40 md:pb-24 lg:px-8">
+        <p className="animate-fade-up text-xs font-semibold tracking-[0.2em] text-white/60 uppercase opacity-0 [animation-delay:100ms]">
+          About MF Ventures
         </p>
+        <h1 className="animate-fade-up mt-4 max-w-2xl text-3xl leading-tight font-extrabold text-white opacity-0 [animation-delay:250ms] md:text-5xl">
+          Your trusted partner in engineering, procurement and operational solutions
+        </h1>
+        <div className="animate-fade-up mt-6 max-w-2xl space-y-4 text-sm leading-relaxed text-white/75 opacity-0 [animation-delay:450ms] md:text-base">
+          <p>
+            At MF Ventures, we bring together engineering expertise, strategic procurement and effective project
+            coordination to support the evolving demands of the oil and gas industry.
+          </p>
+          <p>
+            We believe every successful project begins with understanding the requirement. That's why we work
+            closely with our clients to identify their needs, coordinate the right resources and deliver dependable
+            support at every stage.
+          </p>
+          <p>
+            From sourcing critical equipment to providing engineering and operational support, we are committed to
+            making processes more efficient, projects more seamless and results more achievable.
+          </p>
+          <p className="font-semibold text-white">
+            Your requirements deserve more than a response. They deserve the right solution.
+          </p>
+        </div>
       </div>
     </section>
   );

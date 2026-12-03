@@ -1,4 +1,12 @@
-import { AboutHero, Approach, MeetFounder, MissionVision, WhoWeAreAbout } from "@/components/sections/about";
+import {
+  AboutHero,
+  Approach,
+  Certifications,
+  MeetFounder,
+  MissionVision,
+  OurValues,
+  WhoWeAreAbout,
+} from "@/components/sections/about";
 
 export default function About() {
   return (
@@ -6,6 +14,8 @@ export default function About() {
       <AboutHero />
       <WhoWeAreAbout />
       <MissionVision />
+      <OurValues />
+      <Certifications />
       <Approach />
       <MeetFounder />
     </>

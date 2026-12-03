@@ -8,15 +8,18 @@ interface InfoItem {
   lines: string[];
 }
 
-const ITEMS: InfoItem[] = [
+const OFFICES = [
   {
-    icon: <PinIcon />,
-    title: "Visit us",
-    lines: [
-      "Lagos office: AVM Complex Building, wing A, first floor, KM 4 Lekki Epe expressway, Ologolo, Lekki, Lagos",
-      "Warri office: 14 Umez Eronini street or MCC Road, Enerhen, Warri, Delta State, Nigeria",
-    ],
+    city: "Lagos office",
+    address: "AVM Complex Building, wing A, first floor, KM 4 Lekki Epe expressway, Ologolo, Lekki, Lagos",
   },
+  {
+    city: "Warri office",
+    address: "14 Umez Eronini street or MCC Road, Enerhen, Warri, Delta State, Nigeria",
+  },
+];
+
+const ITEMS: InfoItem[] = [
   {
     icon: <ChatIcon />,
     title: "Chat with us",
@@ -48,6 +51,38 @@ export function ContactInfo({ tone = "navy" }: ContactInfoProps) {
       </p>
 
       <div className="mt-8 space-y-6">
+        <div className="flex gap-4">
+          <div
+            className={cn(
+              "flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
+              isNavy ? "bg-white/10 text-white" : "bg-brand-blue/10 text-brand-blue",
+            )}
+          >
+            <PinIcon />
+          </div>
+          <div className="flex-1">
+            <h3 className={cn("text-sm font-bold", isNavy ? "text-white" : "text-ink")}>Visit us</h3>
+            <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {OFFICES.map((office) => (
+                <div
+                  key={office.city}
+                  className={cn(
+                    "rounded-md border p-3",
+                    isNavy ? "border-white/15 bg-white/5" : "border-black/10 bg-surface",
+                  )}
+                >
+                  <p className={cn("text-xs font-semibold tracking-wide uppercase", isNavy ? "text-white" : "text-brand-blue")}>
+                    {office.city}
+                  </p>
+                  <p className={cn("mt-1 text-sm leading-relaxed", isNavy ? "text-white/70" : "text-muted")}>
+                    {office.address}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {ITEMS.map((item) => (
           <div key={item.title} className="flex gap-4">
             <div
