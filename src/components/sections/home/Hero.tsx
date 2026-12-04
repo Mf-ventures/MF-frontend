@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/cn";
-import heroWorker from "@/assets/images/hero-worker.jpeg";
+import heroWorker from "@/assets/images/mfpic3.jpeg";
 import whoWeAre from "@/assets/images/who-we-are-home.jpeg";
-import contactWorkers from "@/assets/images/contact-image.jpeg";
-import aboutHero from "@/assets/images/about-hero.jpeg";
+import contactWorkers from "@/assets/images/about.jpeg";
+import aboutHero from "@/assets/images/mfpic2.jpeg";
 
 const SLIDES = [heroWorker, whoWeAre, contactWorkers, aboutHero];
 const SLIDE_DURATION_MS = 2000;
@@ -30,7 +30,7 @@ export function Hero() {
             aria-hidden="true"
             className={cn(
               "animate-hero-kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out",
-              index === activeIndex ? "opacity-60" : "opacity-0",
+              index === activeIndex ? "opacity-80" : "opacity-0",
             )}
           />
         ))}

@@ -73,12 +73,16 @@ function ServiceCardItem({ image, icon, title, description }: ServiceCard) {
         className="h-64 w-full object-cover brightness-20 transition-transform duration-300 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
-      <div className="absolute inset-x-0 bottom-0 p-5">
+      <div className="absolute inset-x-0 bottom-0 flex h-48 flex-col p-5">
         <div className="flex items-center gap-2 text-white">
           {icon}
-          <h3 className="text-sm font-bold tracking-wide uppercase text-orange-400">{title}</h3>
+          <h3 className="text-sm font-bold tracking-wide uppercase text-orange-400">
+            {title}
+          </h3>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-white/80">{description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-white/80">
+          {description}
+        </p>
       </div>
     </div>
   );
