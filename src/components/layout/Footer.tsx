@@ -72,9 +72,6 @@ export function Footer() {
           <p>
             ©{CURRENT_YEAR} <span className="font-semibold text-ink">MF VENTURES</span>. All rights reserved
           </p>
-          <Link to="/privacy-policy" className="hover:text-brand-blue">
-            Privacy Policy
-          </Link>
         </div>
       </div>
     </footer>
