@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import { PageHeader, DataTable } from "@/dashboard/components";
 import type { Column } from "@/dashboard/components";
@@ -59,9 +60,10 @@ export default function UserManagement() {
   const [form, setForm] = useState<NewUserForm>(EMPTY_FORM);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [lastCreated, setLastCreated] = useState<{
-    user: User;
-    password: string;
+  const [lastCreatedUser, setLastCreatedUser] = useState<{
+    fullName: string;
+    email: string;
+    role: Role;
   } | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -179,55 +181,15 @@ export default function UserManagement() {
     {
       header: "",
       cell: (u) => (
-        <div
-          className="relative flex justify-end"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            type="button"
-            onClick={() => setOpenMenuId((id) => (id === u.id ? null : u.id))}
-            className="flex h-8 w-8 items-center justify-center rounded-full text-ink/50 hover:bg-surface hover:text-ink"
-            aria-label="User actions"
-          >
-            <DotsIcon />
-          </button>
-
-          {openMenuId === u.id && (
-            <>
-              <div
-                className="fixed inset-0 z-10"
-                onClick={() => setOpenMenuId(null)}
-              />
-              <div className="absolute top-full right-0 z-20 mt-1 w-40 overflow-hidden rounded-md border border-black/10 bg-white py-1 shadow-lg">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpenMenuId(null);
-                    openEditModal(u);
-                  }}
-                  className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-surface"
-                >
-                  Edit
-                </button>
-                <button
-                  type="button"
-                  disabled={archivingId === u.id}
-                  onClick={() => {
-                    setOpenMenuId(null);
-                    handleToggleArchive(u);
-                  }}
-                  className="block w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 disabled:opacity-50"
-                >
-                  {archivingId === u.id
-                    ? "…"
-                    : u.isActive
-                      ? "Deactivate"
-                      : "Reactivate"}
-                </button>
-              </div>
-            </>
-          )}
-        </div>
+        <UserActionsMenu
+          user={u}
+          isOpen={openMenuId === u.id}
+          archiving={archivingId === u.id}
+          onToggle={() => setOpenMenuId((id) => (id === u.id ? null : u.id))}
+          onClose={() => setOpenMenuId(null)}
+          onEdit={() => openEditModal(u)}
+          onToggleArchive={() => handleToggleArchive(u)}
+        />
       ),
     },
   ];
@@ -259,7 +221,11 @@ export default function UserManagement() {
       setFormError(result.error);
       return;
     }
-    setLastCreated({ user: result, password });
+    setLastCreatedUser({
+      fullName: result.fullName,
+      email: result.email,
+      role: result.role,
+    });
     setIsAddOpen(false);
   }
 
@@ -275,44 +241,26 @@ export default function UserManagement() {
         }
       />
 
-      {lastCreated ? (
+      {lastCreatedUser ? (
         <div className="flex flex-col gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-semibold text-emerald-900">
-              Account created for {lastCreated.user.fullName} (
-              {ROLE_LABEL[lastCreated.user.role]})
+              Account created for {lastCreatedUser.fullName} (
+              {ROLE_LABEL[lastCreatedUser.role]})
             </p>
             <p className="mt-1 text-sm text-emerald-800">
-              Share this temporary password with{" "}
-              <span className="font-medium">{lastCreated.user.email}</span>{" "}
-              directly — there is no invite email or password-change flow yet,
-              so they will sign in with it as-is. Ask them to keep it somewhere
-              safe.
+              An email with sign-in details has been sent to{" "}
+              <span className="font-medium">{lastCreatedUser.email}</span>.
             </p>
-            <code className="mt-2 block truncate rounded bg-white px-3 py-1.5 text-xs text-ink">
-              {lastCreated.password}
-            </code>
           </div>
-          <div className="flex shrink-0 gap-2">
-            <Button
-              variant="secondary"
-              size="md"
-              className="border border-emerald-300"
-              onClick={() =>
-                navigator.clipboard?.writeText(lastCreated.password)
-              }
-            >
-              Copy Password
-            </Button>
-            <Button
-              variant="secondary"
-              size="md"
-              className="border border-emerald-300"
-              onClick={() => setLastCreated(null)}
-            >
-              Dismiss
-            </Button>
-          </div>
+          <Button
+            variant="secondary"
+            size="md"
+            className="border border-emerald-300"
+            onClick={() => setLastCreatedUser(null)}
+          >
+            Dismiss
+          </Button>
         </div>
       ) : null}
 
@@ -354,7 +302,7 @@ export default function UserManagement() {
         open={isAddOpen}
         onClose={() => setIsAddOpen(false)}
         title="Add User"
-        description="Creates the account with a randomly generated temporary password, shown to you once after creation to pass on to the new user."
+        description="Creates the account and emails the new user their sign-in details directly."
       >
         <div className="space-y-4">
           <Field label="Full Name">
@@ -540,6 +488,112 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       </span>
       {children}
     </label>
+  );
+}
+
+function UserActionsMenu({
+  user,
+  isOpen,
+  archiving,
+  onToggle,
+  onClose,
+  onEdit,
+  onToggleArchive,
+}: {
+  user: User;
+  isOpen: boolean;
+  archiving: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  onEdit: () => void;
+  onToggleArchive: () => void;
+}) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [coords, setCoords] = useState<{ top: number; left: number } | null>(
+    null,
+  );
+
+  // Rendered through a portal (below) so the menu is never clipped by the
+  // table's scroll container — it's positioned from the button's own screen
+  // coordinates instead of relying on CSS `absolute` inside an `overflow`
+  // ancestor.
+  useEffect(() => {
+    if (!isOpen || !buttonRef.current) {
+      setCoords(null);
+      return;
+    }
+    const MENU_WIDTH = 160;
+    const MENU_HEIGHT = 84;
+    const rect = buttonRef.current.getBoundingClientRect();
+    const openUpward = window.innerHeight - rect.bottom < MENU_HEIGHT;
+    setCoords({
+      top: openUpward ? rect.top - MENU_HEIGHT - 4 : rect.bottom + 4,
+      left: Math.max(8, rect.right - MENU_WIDTH),
+    });
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function handlePointerDown(e: MouseEvent) {
+      const target = e.target as Node;
+      if (
+        buttonRef.current?.contains(target) ||
+        menuRef.current?.contains(target)
+      ) {
+        return;
+      }
+      onClose();
+    }
+    document.addEventListener("mousedown", handlePointerDown);
+    return () => document.removeEventListener("mousedown", handlePointerDown);
+  }, [isOpen, onClose]);
+
+  return (
+    <div className="flex justify-end" onClick={(e) => e.stopPropagation()}>
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={onToggle}
+        className="flex h-8 w-8 items-center justify-center rounded-full text-ink/50 hover:bg-surface hover:text-ink"
+        aria-label="User actions"
+      >
+        <DotsIcon />
+      </button>
+
+      {isOpen && coords
+        ? createPortal(
+            <div
+              ref={menuRef}
+              style={{ position: "fixed", top: coords.top, left: coords.left }}
+              className="z-50 w-40 overflow-hidden rounded-md border border-black/10 bg-white py-1 shadow-lg"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onEdit();
+                }}
+                className="block w-full px-3 py-2 text-left text-sm text-ink hover:bg-surface"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                disabled={archiving}
+                onClick={() => {
+                  onClose();
+                  onToggleArchive();
+                }}
+                className="block w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50 disabled:opacity-50"
+              >
+                {archiving ? "…" : user.isActive ? "Deactivate" : "Reactivate"}
+              </button>
+            </div>,
+            document.body,
+          )
+        : null}
+    </div>
   );
 }
 
