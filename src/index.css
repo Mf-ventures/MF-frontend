@@ -43,6 +43,24 @@
   }
 }
 
+/*
+ * iOS and some Android browsers auto-zoom the whole page in when you focus
+ * an input whose font-size is under 16px (it's an accessibility nudge so you
+ * can read what you're typing). That zoom often doesn't fully reverse on
+ * blur, which is why a page can look "expanded" after submitting a form on
+ * a phone — e.g. the login form, whose fields render at 14px.
+ *
+ * Written outside @layer so it beats Tailwind's text-sm/text-xs utility
+ * classes on these elements regardless of layer order, without touching
+ * every form's markup. Scoped to the same width where that browser
+ * behavior actually applies, so desktop/tablet sizing is untouched.
+ */
+@media (max-width: 639px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Shared motion — kept small and subtle on purpose. */
 @keyframes fade-up {
   from {

@@ -22,8 +22,12 @@ interface UserOutDto {
 }
 
 export async function listUsers(): Promise<User[]> {
+  // include_archived so deactivated staff still show up (with "Deactivated"
+  // status) and can be reactivated from the actions menu — without it the
+  // backend only returns active users, and a deactivated account becomes
+  // unrecoverable from this screen.
   const dtos = await request<UserOutDto[]>("/api/v1/users", {
-    query: { page: 1, page_size: MAX_PAGE_SIZE },
+    query: { page: 1, page_size: MAX_PAGE_SIZE, include_archived: true },
   });
   return dtos.map(mapUser);
 }
