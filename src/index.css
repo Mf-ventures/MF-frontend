@@ -23,10 +23,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Safety net: if any element on a narrow screen ever ends up wider than
+     * the viewport (a stray fixed width, an un-wrapped dropdown, a wide
+     * table), this stops it from forcing the whole page to zoom out to fit
+     * — which is what "I had to resize it with my hand" on mobile means in
+     * practice. Any such element scrolls internally instead. */
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   body {
     @apply bg-white text-ink font-sans antialiased;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
   h1, h2, h3, h4 {

@@ -99,7 +99,27 @@ export default function Login() {
           </form>
         </div>
 
-        <p className="mt-6 text-center text-xs text-muted">
+        <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-black/5 bg-white/60 p-4">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-muted"
+          >
+            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M12 11v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <circle cx="12" cy="8" r="1" fill="currentColor" />
+          </svg>
+          <p className="text-xs leading-relaxed text-muted">
+            This dashboard is restricted to verified MF Ventures Services
+            Limited staff. Access is provisioned by an administrator — if you
+            don't already have an account, you don't need one here.
+          </p>
+        </div>
+
+        <p className="mt-4 text-center text-xs text-muted">
           Having trouble signing in? Contact your administrator.
         </p>
       </div>

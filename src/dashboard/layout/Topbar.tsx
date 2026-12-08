@@ -76,7 +76,7 @@ export function Topbar({ user, onMenuClick }: TopbarProps) {
           </button>
 
           {notifOpen && (
-            <div className="absolute right-0 z-20 mt-2 w-80 rounded-lg border border-black/5 bg-white p-2 shadow-lg">
+            <div className="absolute right-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-black/5 bg-white p-2 shadow-lg">
               <div className="flex items-center justify-between px-2 py-1.5">
                 <p className="text-xs font-semibold tracking-wide text-muted uppercase">Notifications</p>
                 <Link

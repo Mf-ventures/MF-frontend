@@ -56,3 +56,22 @@ export async function resetPassword(
     body: { token, new_password: newPassword },
   });
 }
+
+/**
+ * Changes the signed-in user's own password. Requires their current
+ * password as proof of identity (distinct from reset-password, which is for
+ * someone who is signed OUT and relies on an emailed token instead).
+ *
+ * NOTE: this hits a backend route that does not exist yet
+ * (`/api/v1/auth/change-password`) — see the note left for it alongside
+ * this call in Settings.tsx.
+ */
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<void> {
+  await request<void>("/api/v1/auth/change-password", {
+    method: "POST",
+    body: { current_password: currentPassword, new_password: newPassword },
+  });
+}
