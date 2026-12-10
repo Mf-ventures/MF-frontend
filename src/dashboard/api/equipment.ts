@@ -14,7 +14,10 @@ interface EquipmentOutDto {
   equipment_type: string | null;
   registration_number: string;
   serial_number: string | null;
-  engine_number: string | null;
+  /** NOTE: backend still calls this model_number — we display it as
+   * "Engine Number" in the UI, but the wire field name hasn't been renamed
+   * yet. Revert this to engine_number once the backend does. */
+  model_number: string | null;
   model_name: string | null;
   capacity_spec: string | null;
   tonnage: number | null;
@@ -40,7 +43,7 @@ function mapEquipment(dto: EquipmentOutDto): Equipment {
     equipmentType: dto.equipment_type,
     registrationNumber: dto.registration_number,
     serialNumber: dto.serial_number,
-    engineNumber: dto.engine_number,
+    engineNumber: dto.model_number,
     modelName: dto.model_name,
     capacitySpec: dto.capacity_spec,
     tonnage: dto.tonnage,
@@ -86,7 +89,7 @@ export async function createEquipment(
       equipment_type: input.equipmentType || null,
       registration_number: input.registrationNumber,
       serial_number: input.serialNumber || null,
-      engine_number: input.engineNumber || null,
+      model_number: input.engineNumber || null,
       model_name: input.modelName || null,
       capacity_spec: input.capacitySpec || null,
       tonnage: input.tonnage ?? null,
@@ -112,7 +115,7 @@ export async function updateEquipment(
         registration_number: input.registrationNumber,
         equipment_type: input.equipmentType,
         serial_number: input.serialNumber,
-        engine_number: input.engineNumber,
+        model_number: input.engineNumber,
         model_name: input.modelName,
         capacity_spec: input.capacitySpec,
         tonnage: input.tonnage,
