@@ -86,7 +86,8 @@ export default function ReportFault() {
             {equipment.map((eq) => (
               <option key={eq.id} value={eq.id}>
                 {eq.name}
-                {eq.assignedSite ? ` · ${eq.assignedSite}` : ""}
+                {eq.assignedSite ? ` · ${eq.assignedSite}` : ""} · Reg{" "}
+                {eq.registrationNumber}
               </option>
             ))}
           </select>
