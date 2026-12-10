@@ -8,3 +8,4 @@ export { PageHeader } from "./PageHeader";
 export { FilterGroup, FilterChip } from "./Filters";
 export { ApprovalPanel } from "./ApprovalPanel";
 export { RepairActionForm } from "./RepairActionForm";
+export { EquipmentPicker } from "./EquipmentPicker";

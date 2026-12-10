@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui";
-import { PageHeader } from "@/dashboard/components";
+import { PageHeader, EquipmentPicker } from "@/dashboard/components";
 import { useDashboardData, useDashboardSession } from "@/dashboard/state/DashboardProvider";
 import { FAULT_TYPE_LABEL, PRIORITY_LABEL } from "@/dashboard/data/labels";
 import { dashboardPath } from "@/dashboard/state/paths";
@@ -81,16 +81,12 @@ export default function ReportFault() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6 rounded-lg border border-black/5 bg-white p-6 shadow-sm">
         <Field label="Equipment">
-          <select value={equipmentId} onChange={(e) => setEquipmentId(e.target.value)} className={selectClass} disabled={equipmentLoading}>
-            <option value="">{equipmentLoading ? "Loading equipment…" : "Select equipment"}</option>
-            {equipment.map((eq) => (
-              <option key={eq.id} value={eq.id}>
-                {eq.name}
-                {eq.assignedSite ? ` · ${eq.assignedSite}` : ""} · Reg{" "}
-                {eq.registrationNumber}
-              </option>
-            ))}
-          </select>
+          <EquipmentPicker
+            equipment={equipment}
+            value={equipmentId}
+            onChange={setEquipmentId}
+            loading={equipmentLoading}
+          />
         </Field>
 
         {selectedEquipment && (
