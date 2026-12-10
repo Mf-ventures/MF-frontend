@@ -37,7 +37,8 @@ const EMPTY_FORM = {
   name: "",
   registrationNumber: "",
   serialNumber: "",
-  modelNumber: "",
+  engineNumber: "",
+  modelName: "",
   capacitySpec: "",
   tonnage: "",
   site: "",
@@ -84,6 +85,10 @@ export default function EquipmentList() {
       cell: (eq) => <span className="font-semibold">{eq.name}</span>,
     },
     {
+      header: "Model",
+      cell: (eq) => eq.modelName ?? "—",
+    },
+    {
       header: "Tonnage",
       cell: (eq) => (eq.tonnage != null ? `${eq.tonnage}t` : "—"),
     },
@@ -117,7 +122,8 @@ export default function EquipmentList() {
       name: form.name.trim(),
       registrationNumber: form.registrationNumber.trim(),
       serialNumber: form.serialNumber.trim() || undefined,
-      modelNumber: form.modelNumber.trim() || undefined,
+      engineNumber: form.engineNumber.trim() || undefined,
+      modelName: form.modelName.trim() || undefined,
       capacitySpec: form.capacitySpec.trim() || undefined,
       tonnage: tonnageValue,
       currentLocation: form.site.trim() || undefined,
@@ -184,12 +190,22 @@ export default function EquipmentList() {
                 className={inputClass}
               />
             </Field>
-            <Field label="Model Number">
+            <Field label="Model Name">
               <input
                 type="text"
-                value={form.modelNumber}
+                value={form.modelName}
                 onChange={(e) =>
-                  setForm((f) => ({ ...f, modelNumber: e.target.value }))
+                  setForm((f) => ({ ...f, modelName: e.target.value }))
+                }
+                className={inputClass}
+              />
+            </Field>
+            <Field label="Engine Number">
+              <input
+                type="text"
+                value={form.engineNumber}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, engineNumber: e.target.value }))
                 }
                 className={inputClass}
               />

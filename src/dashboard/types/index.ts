@@ -46,7 +46,8 @@ export interface Equipment {
   equipmentType: string | null;
   registrationNumber: string;
   serialNumber: string | null;
-  modelNumber: string | null;
+  engineNumber: string | null;
+  modelName: string | null;
   capacitySpec: string | null;
   tonnage: number | null;
   currentLocation: string | null;
@@ -67,7 +68,8 @@ export interface EquipmentInput {
   registrationNumber: string;
   equipmentType?: string;
   serialNumber?: string;
-  modelNumber?: string;
+  engineNumber?: string;
+  modelName?: string;
   capacitySpec?: string;
   tonnage?: number;
   currentLocation?: string;
@@ -80,9 +82,11 @@ export interface EquipmentInput {
 /** Fields that can be changed on an existing equipment record — matches EquipmentUpdate. */
 export interface EquipmentUpdateInput {
   name?: string;
+  registrationNumber?: string;
   equipmentType?: string;
   serialNumber?: string;
-  modelNumber?: string;
+  engineNumber?: string;
+  modelName?: string;
   capacitySpec?: string;
   tonnage?: number;
   currentLocation?: string;

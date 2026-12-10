@@ -14,7 +14,8 @@ interface EquipmentOutDto {
   equipment_type: string | null;
   registration_number: string;
   serial_number: string | null;
-  model_number: string | null;
+  engine_number: string | null;
+  model_name: string | null;
   capacity_spec: string | null;
   tonnage: number | null;
   current_location: string | null;
@@ -39,7 +40,8 @@ function mapEquipment(dto: EquipmentOutDto): Equipment {
     equipmentType: dto.equipment_type,
     registrationNumber: dto.registration_number,
     serialNumber: dto.serial_number,
-    modelNumber: dto.model_number,
+    engineNumber: dto.engine_number,
+    modelName: dto.model_name,
     capacitySpec: dto.capacity_spec,
     tonnage: dto.tonnage,
     currentLocation: dto.current_location,
@@ -84,7 +86,8 @@ export async function createEquipment(
       equipment_type: input.equipmentType || null,
       registration_number: input.registrationNumber,
       serial_number: input.serialNumber || null,
-      model_number: input.modelNumber || null,
+      engine_number: input.engineNumber || null,
+      model_name: input.modelName || null,
       capacity_spec: input.capacitySpec || null,
       tonnage: input.tonnage ?? null,
       current_location: input.currentLocation || null,
@@ -106,9 +109,11 @@ export async function updateEquipment(
       method: "PATCH",
       body: {
         name: input.name,
+        registration_number: input.registrationNumber,
         equipment_type: input.equipmentType,
         serial_number: input.serialNumber,
-        model_number: input.modelNumber,
+        engine_number: input.engineNumber,
+        model_name: input.modelName,
         capacity_spec: input.capacitySpec,
         tonnage: input.tonnage,
         current_location: input.currentLocation,

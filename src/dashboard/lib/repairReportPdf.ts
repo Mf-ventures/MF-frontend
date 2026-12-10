@@ -77,6 +77,8 @@ export function generateRepairReportPdf(request: RepairRequest, equipment: Equip
   row("Equipment", equipment?.name ?? "—");
   row("Registration No.", equipment?.registrationNumber ?? "—");
   row("Serial No.", equipment?.serialNumber ?? "—");
+  row("Model Name", equipment?.modelName ?? "—");
+  row("Engine No.", equipment?.engineNumber ?? "—");
   row("Site", equipment?.assignedSite ?? "—");
 
   heading("Fault Details");

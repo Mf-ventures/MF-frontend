@@ -6,14 +6,22 @@ interface ModalProps {
   title: string;
   description?: string;
   children: ReactNode;
+  /** Defaults to "md" (28rem) — pass "xl" for forms with many fields that
+   * read better as a two-column layout instead of a long single column. */
+  size?: "md" | "xl";
 }
+
+const SIZE_CLASS: Record<NonNullable<ModalProps["size"]>, string> = {
+  md: "max-w-md",
+  xl: "max-w-2xl",
+};
 
 /**
  * Lightweight accessible modal: closes on Escape and on backdrop click,
  * and locks body scroll while open. No portal library dependency needed
  * since this renders at the end of the tree already.
  */
-export function Modal({ open, onClose, title, description, children }: ModalProps) {
+export function Modal({ open, onClose, title, description, children, size = "md" }: ModalProps) {
   useEffect(() => {
     if (!open) return;
 
@@ -43,7 +51,7 @@ export function Modal({ open, onClose, title, description, children }: ModalProp
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+        className={`w-full ${SIZE_CLASS[size]} rounded-xl bg-white p-6 shadow-xl`}
         onClick={(e) => e.stopPropagation()}
       >
         <h2 id="modal-title" className="text-lg font-bold text-ink">

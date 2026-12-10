@@ -93,10 +93,11 @@ export default function ReportFault() {
         </Field>
 
         {selectedEquipment && (
-          <div className="grid grid-cols-2 gap-4 rounded-md bg-surface/60 p-4 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 rounded-md bg-surface/60 p-4 sm:grid-cols-3 lg:grid-cols-5">
             <ReadOnly label="Registration No." value={selectedEquipment.registrationNumber} />
             <ReadOnly label="Serial No." value={selectedEquipment.serialNumber ?? "—"} />
-            <ReadOnly label="Model No." value={selectedEquipment.modelNumber ?? "—"} />
+            <ReadOnly label="Model Name" value={selectedEquipment.modelName ?? "—"} />
+            <ReadOnly label="Engine No." value={selectedEquipment.engineNumber ?? "—"} />
             <ReadOnly label="Location / Site" value={selectedEquipment.currentLocation ?? selectedEquipment.assignedSite ?? "—"} />
           </div>
         )}

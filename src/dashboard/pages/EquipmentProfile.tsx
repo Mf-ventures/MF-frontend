@@ -28,9 +28,11 @@ const STATUS_OPTIONS: EquipmentStatus[] = [
 
 interface EditForm {
   name: string;
+  registrationNumber: string;
   equipmentType: string;
   serialNumber: string;
-  modelNumber: string;
+  engineNumber: string;
+  modelName: string;
   capacitySpec: string;
   tonnage: string;
   currentLocation: string;
@@ -42,9 +44,11 @@ interface EditForm {
 function toEditForm(eq: Equipment): EditForm {
   return {
     name: eq.name,
+    registrationNumber: eq.registrationNumber,
     equipmentType: eq.equipmentType ?? "",
     serialNumber: eq.serialNumber ?? "",
-    modelNumber: eq.modelNumber ?? "",
+    engineNumber: eq.engineNumber ?? "",
+    modelName: eq.modelName ?? "",
     capacitySpec: eq.capacitySpec ?? "",
     tonnage: eq.tonnage != null ? String(eq.tonnage) : "",
     currentLocation: eq.currentLocation ?? "",
@@ -98,6 +102,10 @@ export default function EquipmentProfile() {
       setEditError("Equipment name is required.");
       return;
     }
+    if (!editForm.registrationNumber.trim()) {
+      setEditError("Registration number is required.");
+      return;
+    }
     const tonnageValue = editForm.tonnage.trim()
       ? Number(editForm.tonnage.trim())
       : undefined;
@@ -109,9 +117,11 @@ export default function EquipmentProfile() {
     setEditError(null);
     const result = await updateEquipmentRecord(equipment.id, {
       name: editForm.name.trim(),
+      registrationNumber: editForm.registrationNumber.trim(),
       equipmentType: editForm.equipmentType.trim() || undefined,
       serialNumber: editForm.serialNumber.trim() || undefined,
-      modelNumber: editForm.modelNumber.trim() || undefined,
+      engineNumber: editForm.engineNumber.trim() || undefined,
+      modelName: editForm.modelName.trim() || undefined,
       capacitySpec: editForm.capacitySpec.trim() || undefined,
       tonnage: tonnageValue,
       currentLocation: editForm.currentLocation.trim() || undefined,
@@ -142,7 +152,8 @@ export default function EquipmentProfile() {
   const fields: Array<[string, string]> = [
     ["Registration Number", equipment.registrationNumber],
     ["Serial Number", equipment.serialNumber ?? "—"],
-    ["Model Number", equipment.modelNumber ?? "—"],
+    ["Model Name", equipment.modelName ?? "—"],
+    ["Engine Number", equipment.engineNumber ?? "—"],
     ["Capacity / Specification", equipment.capacitySpec ?? "—"],
     ["Tonnage", equipment.tonnage != null ? `${equipment.tonnage}t` : "—"],
     ["Current Location", equipment.currentLocation ?? "—"],
@@ -238,130 +249,160 @@ export default function EquipmentProfile() {
         onClose={() => setIsEditOpen(false)}
         title="Edit Equipment"
         description={`Update details for ${equipment.name}.`}
+        size="xl"
       >
         {editForm && (
           <div className="space-y-4">
-            <Field label="Equipment Name">
-              <input
-                type="text"
-                value={editForm.name}
-                onChange={(e) =>
-                  setEditForm((f) => f && { ...f, name: e.target.value })
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Equipment Type">
-              <input
-                type="text"
-                value={editForm.equipmentType}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) => f && { ...f, equipmentType: e.target.value },
-                  )
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Serial Number">
-              <input
-                type="text"
-                value={editForm.serialNumber}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) => f && { ...f, serialNumber: e.target.value },
-                  )
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Model Number">
-              <input
-                type="text"
-                value={editForm.modelNumber}
-                onChange={(e) =>
-                  setEditForm((f) => f && { ...f, modelNumber: e.target.value })
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Capacity / Specification">
-              <input
-                type="text"
-                value={editForm.capacitySpec}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) => f && { ...f, capacitySpec: e.target.value },
-                  )
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Tonnage">
-              <input
-                type="number"
-                step="0.1"
-                value={editForm.tonnage}
-                onChange={(e) =>
-                  setEditForm((f) => f && { ...f, tonnage: e.target.value })
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Current Location">
-              <input
-                type="text"
-                value={editForm.currentLocation}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) => f && { ...f, currentLocation: e.target.value },
-                  )
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Site">
-              <input
-                type="text"
-                value={editForm.assignedSite}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) => f && { ...f, assignedSite: e.target.value },
-                  )
-                }
-                className={inputClass}
-              />
-            </Field>
-            <Field label="Status">
-              <select
-                value={editForm.status}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) =>
-                      f && { ...f, status: e.target.value as EquipmentStatus },
-                  )
-                }
-                className={inputClass}
-              >
-                {STATUS_OPTIONS.map((s) => (
-                  <option key={s} value={s}>
-                    {EQUIPMENT_STATUS_LABEL[s]}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field label="Next Maintenance Date">
-              <input
-                type="date"
-                value={editForm.nextMaintenanceDate}
-                onChange={(e) =>
-                  setEditForm(
-                    (f) => f && { ...f, nextMaintenanceDate: e.target.value },
-                  )
-                }
-                className={inputClass}
-              />
-            </Field>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+              <Field label="Equipment Name">
+                <input
+                  type="text"
+                  value={editForm.name}
+                  onChange={(e) =>
+                    setEditForm((f) => f && { ...f, name: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Registration Number">
+                <input
+                  type="text"
+                  value={editForm.registrationNumber}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, registrationNumber: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Equipment Type">
+                <input
+                  type="text"
+                  value={editForm.equipmentType}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, equipmentType: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Serial Number">
+                <input
+                  type="text"
+                  value={editForm.serialNumber}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, serialNumber: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Model Name">
+                <input
+                  type="text"
+                  value={editForm.modelName}
+                  onChange={(e) =>
+                    setEditForm((f) => f && { ...f, modelName: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Engine Number">
+                <input
+                  type="text"
+                  value={editForm.engineNumber}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, engineNumber: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Capacity / Specification">
+                <input
+                  type="text"
+                  value={editForm.capacitySpec}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, capacitySpec: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Tonnage">
+                <input
+                  type="number"
+                  step="0.1"
+                  value={editForm.tonnage}
+                  onChange={(e) =>
+                    setEditForm((f) => f && { ...f, tonnage: e.target.value })
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Current Location">
+                <input
+                  type="text"
+                  value={editForm.currentLocation}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, currentLocation: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Site">
+                <input
+                  type="text"
+                  value={editForm.assignedSite}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, assignedSite: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+              <Field label="Status">
+                <select
+                  value={editForm.status}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) =>
+                        f && {
+                          ...f,
+                          status: e.target.value as EquipmentStatus,
+                        },
+                    )
+                  }
+                  className={inputClass}
+                >
+                  {STATUS_OPTIONS.map((s) => (
+                    <option key={s} value={s}>
+                      {EQUIPMENT_STATUS_LABEL[s]}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Next Maintenance Date">
+                <input
+                  type="date"
+                  value={editForm.nextMaintenanceDate}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, nextMaintenanceDate: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                />
+              </Field>
+            </div>
 
             {editError && (
               <p className="text-sm font-medium text-red-600">{editError}</p>
