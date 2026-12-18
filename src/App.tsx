@@ -31,6 +31,7 @@ import CostsParts from "@/dashboard/pages/CostsParts";
 import Reports from "@/dashboard/pages/Reports";
 import NotificationsPage from "@/dashboard/pages/Notifications";
 import UserManagement from "@/dashboard/pages/UserManagement";
+import CustomerManagement from "@/dashboard/pages/CustomerManagement";
 import Settings from "@/dashboard/pages/Settings";
 
 /** Wraps the whole /dashboard subtree — including the login screen — in one shared session + data store. */
@@ -96,6 +97,14 @@ function dashboardProtectedRoutes() {
         element={
           <RequireRole allow={["admin"]}>
             <UserManagement />
+          </RequireRole>
+        }
+      />
+      <Route
+        path="customers"
+        element={
+          <RequireRole allow={["admin", "md"]}>
+            <CustomerManagement />
           </RequireRole>
         }
       />

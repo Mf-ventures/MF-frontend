@@ -44,12 +44,13 @@ const EMPTY_FORM = {
   site: "",
   nextMaintenanceDate: "",
   status: "idle" as EquipmentStatus,
+  customerId: "",
 };
 
 export default function EquipmentList() {
   const navigate = useNavigate();
   const { user } = useDashboardSession();
-  const { equipment, equipmentLoading, refreshEquipment, addEquipment } =
+  const { equipment, equipmentLoading, refreshEquipment, addEquipment, customers } =
     useDashboardData();
   const [loadError, setLoadError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -94,6 +95,13 @@ export default function EquipmentList() {
     },
     { header: "Registration", cell: (eq) => eq.registrationNumber },
     { header: "Site", cell: (eq) => eq.assignedSite ?? "—" },
+    {
+      header: "Customer",
+      cell: (eq) =>
+        eq.customerName ??
+        customers.find((c) => c.id === eq.customerId)?.name ??
+        "—",
+    },
     { header: "Status", cell: (eq) => <StatusBadge status={eq.status} /> },
     {
       header: "Next Maintenance",
@@ -130,6 +138,7 @@ export default function EquipmentList() {
       assignedSite: form.site.trim() || undefined,
       nextMaintenanceDate: form.nextMaintenanceDate || undefined,
       status: form.status,
+      customerId: form.customerId || null,
     });
     setSubmitting(false);
 
@@ -261,6 +270,23 @@ export default function EquipmentList() {
                 placeholder="e.g. Lagos, Warri, Port Harcourt"
                 className={inputClass}
               />
+            </Field>
+            <Field label="Assigned Customer (optional)">
+              <select
+                value={form.customerId}
+                onChange={(e) =>
+                  setForm((f) => ({ ...f, customerId: e.target.value }))
+                }
+                className={inputClass}
+              >
+                <option value="">No customer assigned</option>
+                {customers.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                    {c.companyName ? ` (${c.companyName})` : ""}
+                  </option>
+                ))}
+              </select>
             </Field>
             <Field label="Next Maintenance Date">
               <input

@@ -28,6 +28,12 @@ import {
   startRepair as apiStartRepair,
 } from "@/dashboard/api/repairActions";
 import { createUser, listUsers } from "@/dashboard/api/users";
+import {
+  createCustomer,
+  deleteCustomer as apiDeleteCustomer,
+  listCustomers,
+  updateCustomer as apiUpdateCustomer,
+} from "@/dashboard/api/customers";
 import { listNotifications, markNotificationRead as apiMarkNotificationRead } from "@/dashboard/api/notifications";
 import {
   dismissMaintenanceAlert as dismissMaintenanceAlertStorage,
@@ -36,6 +42,9 @@ import {
 import type { MaintenanceAlert } from "@/dashboard/data/maintenanceAlerts";
 import type {
   ApprovalDecision,
+  Customer,
+  CustomerInput,
+  CustomerUpdateInput,
   Equipment,
   EquipmentInput,
   FaultReportInput,
@@ -89,6 +98,10 @@ interface DashboardContextValue {
   usersLoading: boolean;
   refreshUsers: () => Promise<void>;
 
+  customers: Customer[];
+  customersLoading: boolean;
+  refreshCustomers: () => Promise<void>;
+
   maintenanceAlerts: MaintenanceAlert[];
   dismissMaintenanceAlert: (alert: MaintenanceAlert) => void;
 
@@ -101,6 +114,16 @@ interface DashboardContextValue {
     input: EquipmentUpdateInput,
   ) => Promise<Equipment | { error: string }>;
   addUser: (input: UserCreateInput) => Promise<User | { error: string }>;
+  addCustomer: (
+    input: CustomerInput,
+  ) => Promise<Customer | { error: string }>;
+  updateCustomerRecord: (
+    customerId: string,
+    input: CustomerUpdateInput,
+  ) => Promise<Customer | { error: string }>;
+  deleteCustomerRecord: (
+    customerId: string,
+  ) => Promise<true | { error: string }>;
   submitFaultReport: (
     input: FaultReportInput,
   ) => Promise<RepairRequest | { error: string }>;
@@ -154,7 +177,10 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const [users, setUsers] = useState<User[]>([]);
   const [usersLoading, setUsersLoading] = useState(false);
 
-  
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [customersLoading, setCustomersLoading] = useState(false);
+
+
   const [maintenanceAlertsTick, setMaintenanceAlertsTick] = useState(0);
 
   // On mount, try to silently restore a session from the stored refresh
@@ -242,7 +268,25 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  
+  // Mechanics/supervisors don't manage customer assignments, so a 403 there
+  // (role-restricted on the backend) is treated the same as "nothing to
+  // show" rather than surfaced as a page error.
+  const refreshCustomers = useCallback(async () => {
+    setCustomersLoading(true);
+    try {
+      setCustomers(await listCustomers());
+    } catch (err) {
+      if (err instanceof ApiError && (err.status === 403 || err.status === 401)) {
+        setCustomers([]);
+      } else {
+        throw err;
+      }
+    } finally {
+      setCustomersLoading(false);
+    }
+  }, []);
+
+
   const loadRepairRequestDetail = useCallback(async (requestId: string): Promise<RepairRequest> => {
     const detail = await getRepairRequest(requestId);
     setRepairRequests((prev) => {
@@ -269,8 +313,16 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     refreshEquipment();
     refreshRepairRequests();
     refreshUsers();
+    refreshCustomers();
     refreshNotifications();
-  }, [currentUser, refreshEquipment, refreshRepairRequests, refreshUsers, refreshNotifications]);
+  }, [
+    currentUser,
+    refreshEquipment,
+    refreshRepairRequests,
+    refreshUsers,
+    refreshCustomers,
+    refreshNotifications,
+  ]);
 
   const login = useCallback(async (email: string, password: string): Promise<{ ok: true } | { ok: false; error: string }> => {
     try {
@@ -290,6 +342,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     setApprovalQueue([]);
     setNotifications([]);
     setUsers([]);
+    setCustomers([]);
   }, []);
 
   const addEquipment = useCallback(async (input: EquipmentInput): Promise<Equipment | { error: string }> => {
@@ -324,6 +377,42 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       return { error: getErrorMessage(err) };
     }
   }, []);
+
+  const addCustomer = useCallback(async (input: CustomerInput): Promise<Customer | { error: string }> => {
+    try {
+      const created = await createCustomer(input);
+      setCustomers((prev) => [...prev, created]);
+      return created;
+    } catch (err) {
+      return { error: getErrorMessage(err) };
+    }
+  }, []);
+
+  const updateCustomerRecord = useCallback(
+    async (customerId: string, input: CustomerUpdateInput): Promise<Customer | { error: string }> => {
+      try {
+        const updated = await apiUpdateCustomer(customerId, input);
+        setCustomers((prev) => prev.map((c) => (c.id === customerId ? updated : c)));
+        return updated;
+      } catch (err) {
+        return { error: getErrorMessage(err) };
+      }
+    },
+    [],
+  );
+
+  const deleteCustomerRecord = useCallback(
+    async (customerId: string): Promise<true | { error: string }> => {
+      try {
+        await apiDeleteCustomer(customerId);
+        setCustomers((prev) => prev.filter((c) => c.id !== customerId));
+        return true;
+      } catch (err) {
+        return { error: getErrorMessage(err) };
+      }
+    },
+    [],
+  );
 
   const submitFaultReport = useCallback(async (input: FaultReportInput): Promise<RepairRequest | { error: string }> => {
     try {
@@ -464,11 +553,17 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       users,
       usersLoading,
       refreshUsers,
+      customers,
+      customersLoading,
+      refreshCustomers,
       maintenanceAlerts,
       dismissMaintenanceAlert,
       addEquipment,
       updateEquipmentRecord,
       addUser,
+      addCustomer,
+      updateCustomerRecord,
+      deleteCustomerRecord,
       submitFaultReport,
       decideSupervisor,
       decideMd,
@@ -505,11 +600,17 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       users,
       usersLoading,
       refreshUsers,
+      customers,
+      customersLoading,
+      refreshCustomers,
       maintenanceAlerts,
       dismissMaintenanceAlert,
       addEquipment,
       updateEquipmentRecord,
       addUser,
+      addCustomer,
+      updateCustomerRecord,
+      deleteCustomerRecord,
       submitFaultReport,
       decideSupervisor,
       decideMd,
@@ -559,11 +660,17 @@ export function useDashboardData() {
     users,
     usersLoading,
     refreshUsers,
+    customers,
+    customersLoading,
+    refreshCustomers,
     maintenanceAlerts,
     dismissMaintenanceAlert,
     addEquipment,
     updateEquipmentRecord,
     addUser,
+    addCustomer,
+    updateCustomerRecord,
+    deleteCustomerRecord,
     submitFaultReport,
     decideSupervisor,
     decideMd,
@@ -597,11 +704,17 @@ export function useDashboardData() {
     users,
     usersLoading,
     refreshUsers,
+    customers,
+    customersLoading,
+    refreshCustomers,
     maintenanceAlerts,
     dismissMaintenanceAlert,
     addEquipment,
     updateEquipmentRecord,
     addUser,
+    addCustomer,
+    updateCustomerRecord,
+    deleteCustomerRecord,
     submitFaultReport,
     decideSupervisor,
     decideMd,

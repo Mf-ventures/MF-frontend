@@ -30,6 +30,9 @@ interface EquipmentOutDto {
   total_maintenance_cost: number;
   created_at: string;
   updated_at: string;
+  customer_id: string | null;
+  /** Present when the backend chooses to embed the assigned customer's name directly; falls back to a lookup against the customers list when absent. */
+  customer_name?: string | null;
 }
 
 interface EquipmentDetailOutDto extends EquipmentOutDto {
@@ -55,6 +58,8 @@ function mapEquipment(dto: EquipmentOutDto): Equipment {
     totalMaintenanceCost: dto.total_maintenance_cost,
     createdAt: dto.created_at,
     updatedAt: dto.updated_at,
+    customerId: dto.customer_id,
+    customerName: dto.customer_name ?? null,
   };
 }
 
@@ -97,6 +102,7 @@ export async function createEquipment(
       assigned_site: input.assignedSite || null,
       next_maintenance_date: input.nextMaintenanceDate || null,
       status: input.status || undefined,
+      customer_id: input.customerId ?? null,
     },
   });
   return mapEquipment(dto);
@@ -123,6 +129,7 @@ export async function updateEquipment(
         assigned_site: input.assignedSite,
         status: input.status,
         next_maintenance_date: input.nextMaintenanceDate,
+        customer_id: input.customerId,
       },
     },
   );

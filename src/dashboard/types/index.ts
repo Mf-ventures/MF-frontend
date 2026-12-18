@@ -38,7 +38,31 @@ export type EquipmentStatus =
   | "under_maintenance"
   | "off_hire";
 
+/** A customer/client record (e.g. Chevron) that equipment can be assigned to, so maintenance notices and reports go to the right contact. */
+export interface Customer {
+  id: string;
+  name: string;
+  companyName: string | null;
+  email: string;
+  phoneNumber: string | null;
+  createdAt: string;
+}
 
+/** Fields captured on the "Add Customer" form — matches CustomerCreate. */
+export interface CustomerInput {
+  name: string;
+  companyName?: string;
+  email: string;
+  phoneNumber?: string;
+}
+
+/** Fields that can be changed on an existing customer record — matches CustomerUpdate. */
+export interface CustomerUpdateInput {
+  name?: string;
+  companyName?: string;
+  email?: string;
+  phoneNumber?: string;
+}
 
 export interface Equipment {
   id: string;
@@ -58,6 +82,10 @@ export interface Equipment {
   totalMaintenanceCost: number;
   createdAt: string;
   updatedAt: string;
+  /** The customer this equipment is assigned to — maintenance notices/reports go to their saved contact details. Null until assigned. */
+  customerId: string | null;
+  /** Denormalized for display so lists don't need a customer lookup; derive from the customers list when not present. */
+  customerName: string | null;
   /** Only present on the single-equipment detail response. */
   repairRequests?: RepairRequest[];
 }
@@ -77,6 +105,7 @@ export interface EquipmentInput {
   status?: EquipmentStatus;
   /** ISO date (YYYY-MM-DD), not a full datetime. */
   nextMaintenanceDate?: string;
+  customerId?: string | null;
 }
 
 /** Fields that can be changed on an existing equipment record — matches EquipmentUpdate. */
@@ -93,6 +122,7 @@ export interface EquipmentUpdateInput {
   assignedSite?: string;
   status?: EquipmentStatus;
   nextMaintenanceDate?: string;
+  customerId?: string | null;
 }
 
 export type FaultType =

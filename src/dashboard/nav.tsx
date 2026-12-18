@@ -53,6 +53,12 @@ const icons = {
       <path d="M16 19v-1.5a3.5 3.5 0 00-3.5-3.5h-5A3.5 3.5 0 004 17.5V19M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM20 19v-1.5a3 3 0 00-2.2-2.9M14.5 4.2a3.5 3.5 0 010 6.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
+  customers: (
+    <svg {...iconProps}>
+      <path d="M3 20v-1a4 4 0 014-4h2a4 4 0 014 4v1M8 11a3 3 0 100-6 3 3 0 000 6zM16 20v-1a4 4 0 00-2.5-3.7M14 4.3a3 3 0 010 5.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="15" y="12.5" width="6" height="4.5" rx="1" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  ),
   settings: (
     <svg {...iconProps}>
       <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" strokeWidth="1.6" />
@@ -83,6 +89,7 @@ export const DASHBOARD_NAV: DashboardNavItem[] = [
     roles: ["mechanic", "supervisor", "md", "admin"],
   },
   { label: "User Management", href: "/dashboard/users", icon: icons.users, roles: ["admin"] },
+  { label: "Customers", href: "/dashboard/customers", icon: icons.customers, roles: ["admin", "md"] },
   {
     label: "Settings",
     href: "/dashboard/settings",

@@ -39,6 +39,7 @@ interface EditForm {
   assignedSite: string;
   status: EquipmentStatus;
   nextMaintenanceDate: string;
+  customerId: string;
 }
 
 function toEditForm(eq: Equipment): EditForm {
@@ -55,12 +56,13 @@ function toEditForm(eq: Equipment): EditForm {
     assignedSite: eq.assignedSite ?? "",
     status: eq.status,
     nextMaintenanceDate: eq.nextMaintenanceDate ?? "",
+    customerId: eq.customerId ?? "",
   };
 }
 
 export default function EquipmentProfile() {
   const { equipmentId } = useParams<{ equipmentId: string }>();
-  const { updateEquipmentRecord } = useDashboardData();
+  const { updateEquipmentRecord, customers } = useDashboardData();
   const [equipment, setEquipment] = useState<Equipment | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -128,6 +130,7 @@ export default function EquipmentProfile() {
       assignedSite: editForm.assignedSite.trim() || undefined,
       status: editForm.status,
       nextMaintenanceDate: editForm.nextMaintenanceDate || undefined,
+      customerId: editForm.customerId || null,
     });
     setEditSubmitting(false);
 
@@ -148,6 +151,10 @@ export default function EquipmentProfile() {
   }
 
   const repairRequests = equipment.repairRequests ?? [];
+  const assignedCustomer =
+    equipment.customerName ??
+    customers.find((c) => c.id === equipment.customerId)?.name ??
+    "—";
 
   const fields: Array<[string, string]> = [
     ["Registration Number", equipment.registrationNumber],
@@ -158,6 +165,7 @@ export default function EquipmentProfile() {
     ["Tonnage", equipment.tonnage != null ? `${equipment.tonnage}t` : "—"],
     ["Current Location", equipment.currentLocation ?? "—"],
     ["Site", equipment.assignedSite ?? "—"],
+    ["Assigned Customer", assignedCustomer],
     ["Last Maintenance Date", formatDate(equipment.lastMaintenanceDate)],
     ["Next Maintenance Date", formatDate(equipment.nextMaintenanceDate)],
   ];
@@ -401,6 +409,25 @@ export default function EquipmentProfile() {
                   }
                   className={inputClass}
                 />
+              </Field>
+              <Field label="Assigned Customer">
+                <select
+                  value={editForm.customerId}
+                  onChange={(e) =>
+                    setEditForm(
+                      (f) => f && { ...f, customerId: e.target.value },
+                    )
+                  }
+                  className={inputClass}
+                >
+                  <option value="">No customer assigned</option>
+                  {customers.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                      {c.companyName ? ` (${c.companyName})` : ""}
+                    </option>
+                  ))}
+                </select>
               </Field>
             </div>
 
